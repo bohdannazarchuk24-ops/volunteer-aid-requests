@@ -1,15 +1,14 @@
-# Name of Your System
+# Volunteer Aid Requests
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Volunteer Aid Requests is a small system that helps civilians and military personnel request essential aid such as food, clothes, and equipment, and connects them with volunteers who can fulfill those requests. Today, it is often hard to reach volunteer services on time, and requesters do not know whether the needed items are available or what is happening with their request. The system allows submitting requests at any time, tracks their status transparently, and notifies participants through a messenger bot.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Nazarchuk Bohdan, IPZ-32 |
+| **Roles** | Requester, Volunteer |
+| **Main use case** | UC1 Submit Aid Request |
+| **Entity with a life cycle** | AidRequest: Open → Claimed, InProgress, Fulfilled, Cancelled or Expired |
+| **External system** | Messenger Bot (simulated in Lab 5 by storing notifications in a database table) |
 
 ## Labs
 
@@ -25,12 +24,10 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | A requester can submit an aid request at any time, even when the Messenger Bot is temporarily unavailable; the request is saved immediately and notifications are sent later. |
+| BR-2 | A requester can have at most 3 active aid requests (Open, Claimed, or InProgress) at the same time. |
+| BR-3 | An aid request can be claimed by only one volunteer at a time. |
+| BR-4 | A volunteer claiming a request must indicate whether items can be provided in full or partially, and the requester must be notified of every status change. |
+| BR-5 | An Open aid request that is not claimed within 72 hours automatically becomes Expired. |
