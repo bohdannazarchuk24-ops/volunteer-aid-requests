@@ -1,6 +1,6 @@
 # Volunteer Aid Requests
 
-Volunteer Aid Requests is a small system that helps civilians and military personnel request essential aid—such as food, clothes, and equipment—and connects them with volunteers who can fulfill those requests. Today, reaching volunteer services quickly is often difficult, and requesters frequently do not know whether the needed items are available or what is happening with their request. The system lets users submit requests at any time, tracks their status transparently, and notifies participants through a messenger bot.
+Volunteer Aid Requests is a small system that helps civilians and military personnel request essential aid — such as food, clothes, and equipment — and connects them with volunteers who can fulfill those requests. Today, reaching volunteer services quickly is often difficult, and requesters frequently do not know whether the needed items are available or what is happening with their request. The system lets users submit requests at any time, tracks their status transparently, and notifies participants through a messenger bot.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 | # | Rule |
 |---|---|
 | BR-1 | A requester can submit an aid request at any time, even if the Messenger Bot is temporarily unavailable; the request is saved immediately, and notifications are sent later. |
-| BR-2 | A requester can have at most 3 active aid requests (Open, Claimed, or InProgress) at the same time. |
+| BR-2 | A requester can have at most 3 active aid requests (Open, Claimed, or In Progress) at the same time. |
 | BR-3 | An aid request can be claimed by only one volunteer at a time. |
 | BR-4 | A volunteer claiming a request must specify whether it can be fulfilled in full or partially, and the requester must be notified of every status change. |
 | BR-5 | An Open aid request that is not claimed within 72 hours automatically becomes Expired. |
