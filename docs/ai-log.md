@@ -13,3 +13,11 @@
 - **What I asked:** To generate the Mermaid class diagram, ERD, mapping table, and constraints for `docs/2-structure/README.md` aligned with Lab 1.
 - **What I accepted:** Adding `AidCategory` (many-to-many via `aid_request_categories`), `fulfillmentType` / `fulfillmentNote` for BR-4, nullable `volunteer_id` on `aid_requests`, and the technical `outbox` table for BR-1 notifications.
 - **What I rejected / changed:** None.
+
+## Lab 3 — Behavior
+
+- **Tool:** Gemini
+- **What existed before:** Lab 1 UC1 specification and Lab 2 domain model (`AidRequestStatus`: `Open`, `Claimed`, `InProgress`, `Fulfilled`, `Cancelled`, `Expired`).
+- **What I asked:** To draft the sequence diagram, state machine, state-event table, and findings for `docs/3-behavior/README.md`.
+- **What I accepted:** `alt` branches for 4a/4b, async `outbox` notification to `Messenger Bot`, and findings F1–F2.
+- **What I rejected / changed:** Kept state names identical to Lab 2 (`InProgress` without spaces).
