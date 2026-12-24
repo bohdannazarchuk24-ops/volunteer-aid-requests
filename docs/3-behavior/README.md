@@ -70,10 +70,10 @@ stateDiagram-v2
 
 ## State-event table
 
-| State \ Event | claim | cancel | startWork | release | fulfill | pause | after(72h) |
+| State \ Event | claim | cancel | release | startWork | fulfill | pause | after(72h) |
 |---|---|---|---|---|---|---|---|
 | **Open** | → Claimed [guard] | → Cancelled | reject | reject | reject | reject | → Expired |
-| **Claimed** | reject (F2) | → Open or Cancelled (F1) | → InProgress | → Open | reject | reject | n/a |
+| **Claimed** | reject (F2) | → Cancelled | → Open (F1) | → InProgress | reject | reject | n/a |
 | **InProgress** | reject | reject | reject | reject | → Fulfilled | → Claimed | n/a |
 | **Fulfilled** | reject | reject | reject | reject | reject | reject | n/a |
 | **Cancelled** | reject | reject | reject | reject | reject | reject | n/a |
