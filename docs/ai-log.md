@@ -21,3 +21,11 @@
 - **What I asked:** To draft the sequence diagram, state machine, state-event table, and findings for `docs/3-behavior/README.md`.
 - **What I accepted:** `alt` branches for 4a/4b, async `outbox` notification to `Messenger Bot`, and findings F1–F2.
 - **What I rejected / changed:** Kept state names identical to Lab 2 (`InProgress` without spaces).
+ 
+- ## Lab 4 — Architecture
+
+- **Tool:** Gemini
+- **What existed before:** Lab 1–3 artifacts (`AidRequest` life cycle, BR-1–BR-5, `outbox` table).
+- **What I asked:** To draft Structurizr DSL (`workspace.dsl`), container responsibilities, and an ADR for `docs/4-architecture/`.
+- **What I accepted:** Four-container layout (`Web App`, `API`, `Database`, `Outbox Worker`) and ADR-001 for transactional outbox delivery.
+- **What I rejected / changed:** None.
