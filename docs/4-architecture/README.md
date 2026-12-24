@@ -1,34 +1,19 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+## C4 views
 
-## System context view
+- System Context: ![System Context](context.svg) (source: [workspace.dsl](workspace.dsl))
+- Containers: ![Containers](containers.svg) (source: [workspace.dsl](workspace.dsl))
 
-![System context view](context.svg)
+## Containers
 
-## Container view
+| Container | Responsibility | Technology | Talks to |
+|---|---|---|---|
+| **Web App** | UI for submitting, tracking, cancelling, browsing, claiming, and fulfilling requests | TypeScript / React | API |
+| **API** | Validates inputs, enforces BR-2/BR-3/state transitions, writes domain + `outbox` atomically | Python / FastAPI | Database |
+| **Database** | Persists `requesters`, `volunteers`, `aid_categories`, `aid_requests`, `aid_request_categories`, `outbox` | PostgreSQL / SQLite | — |
+| **Outbox Worker** | Dispatches queued notifications from `outbox` and records `sent_at` (supports BR-1) | Background Worker | Database, Messenger Bot |
 
-![Container view](containers.svg)
+## Architecture Decision Record
 
-| Container | Technology | What it is responsible for |
-|---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
-
-## ADR-001 — TODO: the decision, as one short sentence
-
-**Status:** accepted
-
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
-
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
-
-**Consequences.**
-
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
-
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+- [ADR-001: Transactional Outbox for Messenger Bot Notifications](adr-001-outbox-notifications.md)
