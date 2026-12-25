@@ -22,10 +22,18 @@
 - **What I accepted:** `alt` branches for 4a/4b, async `outbox` notification to `Messenger Bot`, and findings F1–F2.
 - **What I rejected / changed:** Kept state names identical to Lab 2 (`InProgress` without spaces).
  
-- ## Lab 4 — Architecture
+  ## Lab 4 — Architecture
 
 - **Tool:** Gemini
 - **What existed before:** Lab 1–3 artifacts (`AidRequest` life cycle, BR-1–BR-5, `outbox` table).
 - **What I asked:** To draft Structurizr DSL (`workspace.dsl`), container responsibilities, and an ADR for `docs/4-architecture/`.
 - **What I accepted:** Four-container layout (`Web App`, `API`, `Database`, `Outbox Worker`) and ADR-001 for transactional outbox delivery.
 - **What I rejected / changed:** None.
+  
+  ## Lab 5 — Build and check
+
+- **Tool:** Assistant
+- **What existed before:** `src/db.py`, `src/domain.py`, `src/app.py`, `tests/test_aid_requests.py`, and Lab 1–4 docs.
+- **What I asked:** To fill out `docs/5-build-and-check/README.md` following the course template and verify alignment with the models.
+- **What I accepted:** File-to-model mapping table, `TRANSITIONS` excerpt, 6-row verdict table (`Convergence` / `Absence` / `Divergence`), and deferred-worker rationale.
+- **What I rejected / changed:** Kept `outbox` worker and `72h` scheduler out of `src/` as intentional scope boundaries.
